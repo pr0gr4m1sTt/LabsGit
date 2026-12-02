@@ -1,0 +1,56 @@
+enable
+configure terminal
+hostname sw_main
+interface range fastEthernet 0/1-2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ no shutdown
+exit
+vlan 2
+ name designers
+vlan 3
+ name buhgalteria
+vlan 4
+ name administraciya
+vlan 5
+ name managers
+vlan 6
+ name servers
+exit
+interface vlan 1
+ ip address 192.168.0.3 255.255.255.0
+ no shutdown
+interface vlan 2
+ ip address 192.168.2.200 255.255.255.0
+ no shutdown
+interface vlan 3
+ ip address 192.168.3.200 255.255.255.0
+ no shutdown
+interface vlan 4
+ ip address 192.168.4.200 255.255.255.0
+ no shutdown
+interface vlan 5
+ ip address 192.168.5.200 255.255.255.0
+ no shutdown
+interface vlan 6
+ ip address 192.168.6.200 255.255.255.0
+ no shutdown
+exit
+interface range fastEthernet 0/3-4
+ switchport mode access
+ switchport access vlan 6
+ no shutdown
+exit
+ip routing
+ip route 0.0.0.0 0.0.0.0 192.168.6.201
+line console 0
+ password cisco
+ login
+line vty 0 4
+ password cisco
+ login
+exit
+enable secret cisco
+service password-encryption
+end
+copy running-config startup-config
