@@ -1,0 +1,9 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Тестова ВМ для перевірки встановлення Vagrant (крок 3 методички)
+
+Vagrant.configure("2") do |config|
+  # Базовий образ Ubuntu 22.04 LTS
+  config.vm.box = "bento/ubuntu-22.04"
+end
